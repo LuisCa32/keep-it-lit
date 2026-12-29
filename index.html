@@ -88,7 +88,7 @@ dl{display:flex;flex-wrap:wrap;gap:4px 28px;margin:8px 0 12px}dl div{display:fle
 </div>
 <div id="title"><div><p>The neighbours want your light off.<br>Fly rockets at them until sunrise.</p><button id="go">Light the lamp</button><button id="go2">Chaos mode</button><p class="keys" id="keys">UP or SPACE thrusts. LEFT and RIGHT tilt.</p></div></div>
 <div id="panel" class="box" hidden></div>
-<div id="pause" class="scrim" hidden><div class="box"><h2>Paused</h2><p>Everybody hold still.</p><label for="chars">Character size<span><i aria-hidden="true">a</i><input id="chars" type="range" min="0.7" max="2.2" step="0.1" value="1"><i aria-hidden="true">A</i></span></label><div class="row"><button id="resume">Carry on</button><button id="quit">Quit to title</button></div></div></div>
+<div id="pause" class="scrim" hidden><div class="box"><h2>Paused</h2><p>Everybody hold still.</p><label for="chars">Character size<span><i aria-hidden="true">a</i><input id="chars" type="range" min="0.7" max="2.2" step="0.1" value="0.7"><i aria-hidden="true">A</i></span></label><div class="row"><button id="resume">Carry on</button><button id="quit">Quit to title</button></div></div></div>
 <div id="nogl" hidden><p>This game draws with WebGL 2, and this browser has it turned off.<br>Try a current Chrome, Safari, Firefox or Edge.</p></div>
 </main>
 <script id="sim">
@@ -2054,7 +2054,7 @@ $('pick').innerHTML=RK.map((k,i)=>`<button id="k-${k}" data-k="${k}"><i>${i+1}</
 function setPause(v){if(v&&(S.mode==='title'||paused))return;paused=v;$('pause').hidden=!v;clearInp();Sound.engine(false);Sound.dive(0);Sound.sleep(v);if(v&&!touch)$('resume').focus({preventScroll:true});if(!v){last=0;Sound.wake()}}
 $('resume').onclick=()=>setPause(false);$('quit').onclick=()=>{setPause(false);menu()};$('b-pause').onclick=e=>{setPause(!paused);e.currentTarget.blur()};
 // character size: only the print changes, never the flying
-{const e=$('chars'),set=v=>{v=clamp(+v||1,.7,2.2);e.value=v;Rr.zoom=v;e.setAttribute('aria-valuetext',Math.round(v*100)+'%')};let v=1;try{v=localStorage.getItem('keepitlit-chars')||1}catch{}set(v);
+{const e=$('chars'),set=v=>{v=clamp(+v||.7,.7,2.2);e.value=v;Rr.zoom=v;e.setAttribute('aria-valuetext',Math.round(v*100)+'%')};let v=.7;try{v=localStorage.getItem('keepitlit-chars')||.7}catch{}set(v);
   e.oninput=()=>{set(e.value);try{localStorage.setItem('keepitlit-chars',e.value)}catch{}size(1)}}
 const muteUI=()=>{put($('b-mute'),Sound.muted?'unmute':'mute');$('b-mute').setAttribute('aria-pressed',Sound.muted)};$('b-mute').onclick=e=>{Sound.wake();Sound.mute(!Sound.muted);muteUI();e.currentTarget.blur()};muteUI();
 const held={},lift={}; // a key let go between two frames still counts for one step
